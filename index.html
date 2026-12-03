@@ -1,43 +1,41 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B0E14">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>JARVIS · Kaju Katli</title>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="manifest" href="manifest.json"><link rel="icon" id="ico" href="icon-192.png"><link rel="apple-touch-icon" id="ati" href="icon-192.png"><title>JARVIS · Kaju Katli</title>
 <style>
-:root{--bg:#0B0E14;--card:#141923;--c:#00F0FF;--g:#FFD166;--t:#E6EDF3;--m:#7d8aa0;--r:#ff4d5e;--a:#ffb020}
+:root{--bg:#0B0E14;--card:#141923;--c:#00F0FF;--g:#FFD166;--t:#E6EDF3;--m:#7d8aa0;--r:#ff4d5e;--ln:#1e2633;--in:#0d121b;--a:#ffb020}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--t);font:14px ui-monospace,Menlo,Consolas,monospace;padding:env(safe-area-inset-top) 0 calc(78px + env(safe-area-inset-bottom))}
-header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid #1e2633}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--ln)}
 #sy{font-size:11px;color:var(--m)}#sy i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--r)}
 #sy.ok i{background:#3ddc84}#sy.ing i{background:var(--a);animation:pl 1s infinite}
 main{padding:12px 14px;max-width:560px;margin:auto}
-.cd{background:linear-gradient(160deg,#171d29,var(--card));border:1px solid #232c3b;border-radius:14px;padding:12px;margin-bottom:12px}
+.cd{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:12px}
 h3{margin:0 0 8px;font-size:13px;color:var(--c);letter-spacing:.04em}h4{margin:8px 0 4px;font-size:13px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input,select,textarea,button{font:inherit;color:var(--t);background:#0d121b;border:1px solid #2a3547;border-radius:10px;padding:9px;min-width:0}
-input,textarea{flex:1}button{background:#18202e;cursor:pointer}button.p{background:var(--c);color:#001014;border:0;font-weight:700}
+input,select,textarea,button{font:inherit;color:var(--t);background:var(--in);border:1px solid var(--ln);border-radius:10px;padding:9px;min-width:0}
+input,textarea{flex:1}button{background:var(--card);cursor:pointer}button.p{background:var(--c);color:#001014;border:0;font-weight:700}
 button.s{padding:4px 8px;font-size:12px}button.on{border-color:var(--c);color:var(--c)}
-.bar{height:7px;background:#0d121b;border-radius:5px;overflow:hidden;margin:4px 0}.bar b{display:block;height:100%;background:var(--c);transition:width .4s}
-.m{color:var(--m);font-size:12px}.big{font-size:22px;font-weight:700;color:var(--g)}.ln{padding:6px 0;border-bottom:1px solid #1e2633}.x{color:var(--r);background:none;border:0;padding:2px 6px}
+.bar{height:7px;background:var(--in);border-radius:5px;overflow:hidden;margin:4px 0}.bar b{display:block;height:100%;background:var(--c);transition:width .4s}
+.m{color:var(--m);font-size:12px}.big{font-size:22px;font-weight:700;color:var(--g)}.ln{padding:6px 0;border-bottom:1px solid var(--ln)}.x{color:var(--r);background:none;border:0;padding:2px 6px}
 .done{text-decoration:line-through;color:var(--m)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0f141d;border-top:1px solid #232c3b;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
 nav button{flex:1;border:0;background:none;font-size:10px;padding:8px 2px;color:var(--m)}nav button.on{color:var(--c)}nav button span{display:block;font-size:18px}
 #fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;background:var(--g);color:#1a1200;border:0;font-size:28px;font-weight:700;z-index:7;box-shadow:0 0 18px #ffd16688}
-.bub{background:#0d121b;border:1px solid var(--c);border-radius:12px;padding:8px 10px;font-size:12px;flex:1;min-height:44px}
+.bub{background:var(--in);border:1px solid var(--c);border-radius:12px;padding:8px 10px;font-size:12px;flex:1;min-height:44px}
 .kj{width:110px;height:110px;flex:none}.fl{animation:fl 3s ease-in-out infinite}.pu{animation:pl 2s infinite}.eye{transform-origin:center;transform-box:fill-box;animation:bk 4s infinite}
 .sleepy .eye{transform:scaleY(.15);animation:none}.hop{animation:hop .5s 2}
 @keyframes fl{50%{transform:translateY(-5px)}}@keyframes pl{50%{opacity:.35}}@keyframes bk{93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes hop{50%{transform:translateY(-14px) scale(1.06)}}
 .md{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end}.md>div{background:var(--card);width:100%;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px calc(16px) calc(16px + env(safe-area-inset-bottom))}
 .ch{max-height:38vh;overflow:auto;margin-bottom:8px}.me{text-align:right;color:var(--g);margin:6px 0}.kb{margin:6px 0;color:var(--c)}
 #toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;gap:6px;align-items:center}
-#toast div{background:#001a1f;border:1px solid var(--c);color:var(--c);padding:7px 12px;border-radius:20px;animation:up 2.2s forwards}
+#toast div{background:var(--in);border:1px solid var(--c);color:var(--c);padding:7px 12px;border-radius:20px;animation:up 2.2s forwards}
 @keyframes up{80%{opacity:1}to{opacity:0;transform:translateY(-24px)}}
-input[type=color]{height:36px;padding:2px;width:100%}.pv{display:flex;justify-content:center}.dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}.dots i{width:9px;height:9px;border-radius:2px;background:#1e2633}.dots i.f{background:var(--c)}
-</style></head><body>
+input[type=color]{height:36px;padding:2px;width:100%}.pv{display:flex;justify-content:center}.dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}.dots i{width:9px;height:9px;border-radius:2px;background:var(--ln)}.dots i.f{background:var(--c)}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.gr button{padding:6px;text-align:center;font-size:11px}.gr button.on{border-color:var(--c)}@keyframes sp{to{transform:rotate(360deg)}}.pv{display:flex;justify-content:center}</style></head><body>
 <header><b id="hd" style="color:var(--c)"></b><span class="row"><span id="sy"><i></i><u style="text-decoration:none"></u></span><button class="s" onclick="settings()">⚙</button></span></header>
 <main id="main"></main><button id="fab" onclick="quick()">+</button>
 <nav id="nav"></nav><div id="toast"></div><div id="mdl"></div>
 <script>
-const CLIENT_ID=''; // optional: paste here to avoid re-entering each launch
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const td=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.toLocaleDateString('en-CA')};
 const ST=['Not Started','Lecture Done','1st Revision','2nd Revision','Mastered'],CATS=['Food','Travel/Metro','Books/Stationery','Subscriptions','Personal','Other'],COL=['#00F0FF','#FFD166','#7c5cff','#3ddc84','#ff7ab6','#7d8aa0'];
@@ -48,21 +46,16 @@ const SYL=[["Advanced Accounting",1,["AS 1 Disclosure of Accounting Policies","A
 ["Auditing and Ethics",2,["Nature & Scope of Audit","Audit Strategy & Risk","Internal Control","Audit Evidence","Audit of Items","Company Audit","Audit Report","Ethics"]],
 ["Financial & Strategic Management",2,["FM: Scope & Types of Finance","FM: Ratio Analysis","FM: Cost of Capital","FM: Capital Structure & Leverage","FM: Investment Decisions","FM: Working Capital","SM: Introduction & Dynamics","SM: Strategic Process & Levels","SM: Implementation & Control"]]];
 const blank=()=>({xp:0,sk:{Academics:0,Physique:0,Discipline:0,Finance:0},ca:SYL.map(p=>p[2].map(n=>({n,s:0}))),hw:[],notes:[],study:[],ex:['Push-ups','Pull-ups','Squats','Planks','Dumbbell curls'],wl:[],hb:['Wake up on time','3L Water','No Junk Food','Daily Revision'].map(n=>({n,d:[]})),td:[],xe:[],lim:{d:500,m:10000},bonus:[],prof:{}});
-let D=blank(),token=null,fileId=null,tab='cmd',syn='off',saveT=null,P=null,R=null,openP=-1,tapI=0,CHAT=[{k:1,t:"Systems online. Tell me what you did — try “Spent 120 on coffee”."}],cid=CLIENT_ID;
+let D=blank(),tab='cmd',syn='off',saveT=null,P=null,R=null,openP=-1,tapI=0,CHAT=[{k:1,t:"Systems online. Tell me what you did — try “Spent 120 on coffee”."}],IMG={pet:null,icon:null},ICONS=null,CHIPS=[];
 const TABS=[['cmd','◉','Command'],['ca','✎','CA Study'],['wk','✚','Workout'],['hb','✓','Habits'],['ex','₹','Expenses']];
-// ---------- sync ----------
-function setSync(s){syn=s;const e=$('#sy');e.className=s;e.querySelector('u').textContent={ok:'SYNCED TO DRIVE',ing:'SYNCING...',off:'OFFLINE BUFFER'}[s]}
-function mark(){clearTimeout(saveT);if(!token)setSync('off');saveT=setTimeout(save,3000)}
-async function api(u,o={}){const r=await fetch(u,{...o,headers:{Authorization:'Bearer '+token,...(o.headers||{})}});if(r.status==401){token=null;setSync('off');throw 0}if(!r.ok)throw 0;return r}
-async function load(){setSync('ing');try{const q=encodeURIComponent("name='jarvis_kaju_data.json'"),r=await(await api(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id)`)).json();
-if(r.files[0]){fileId=r.files[0].id;D={...blank(),...await(await api(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`)).json()};setSync('ok');render()}else await save()}catch(e){setSync('off');toast('Drive load failed')}}
-async function save(){if(!token){setSync('off');return}setSync('ing');try{
-if(!fileId){const b='kk77',meta={name:'jarvis_kaju_data.json',parents:['appDataFolder']};
-const body=`--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(D)}\r\n--${b}--`;
-fileId=(await(await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body})).json()).id}
-else await api(`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(D)});setSync('ok')}catch(e){setSync('off')}}
-function connect(){cid=$('#cid')?.value.trim()||cid;if(!cid)return toast('Paste your Client ID first');if(!window.google)return toast('Google script not loaded (offline?)');
-google.accounts.oauth2.initTokenClient({client_id:cid,scope:'https://www.googleapis.com/auth/drive.appdata',callback:r=>{if(r.access_token){token=r.access_token;closeM();load()}}}).requestAccessToken()}
+// ---------- local storage ----------
+const LS='jk_data_v2';
+function setSync(s){syn=s;const e=$('#sy');if(!e)return;e.className=s=='ing'?'ing':s=='err'?'':'ok';e.querySelector('u').textContent=s=='ing'?'SAVING...':s=='err'?'STORAGE ERROR':'LOCAL CORE · SAVED'}
+function mark(){setSync('ing');clearTimeout(saveT);saveT=setTimeout(save,300)}
+function save(){try{localStorage.setItem(LS,JSON.stringify(D));setSync('ok')}catch(e){setSync('err');toast('Storage full — export a backup')}}
+function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d)D={...blank(),...d}}catch(e){}}
+const idb=(m,k,v)=>new Promise((res,rej)=>{const o=indexedDB.open('jk',1);o.onupgradeneeded=()=>o.result.createObjectStore('i');o.onerror=()=>rej();o.onsuccess=()=>{const t=o.result.transaction('i',m),st=t.objectStore('i'),r=m=='readwrite'?(v==null?st.delete(k):st.put(v,k)):st.get(k);t.oncomplete=()=>res(r.result);t.onerror=()=>rej()}});
+addEventListener('pagehide',()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}});
 // ---------- core ----------
 const lvl=()=>Math.floor(Math.sqrt(D.xp/100))+1,rank=l=>l<5?'Cadet':l<10?'Strategist':l<20?'Tactician':'Grand Architect';
 function toast(t){const e=document.createElement('div');e.textContent=t;$('#toast').append(e);setTimeout(()=>e.remove(),2200)}
@@ -77,16 +70,17 @@ const ready=()=>{const a=Math.min(1,studyMin(td())/60),b=wDone(td())?1:0,c=D.hb.
 const caPct=p=>{const c=p?D.ca[p-1]:D.ca.flat();return c.length?sum(c.map(x=>x.s))/(c.length*4):0};
 // ---------- Kaju ----------
 function mood(){const h=new Date().getHours();return h>=23||h<5?'sleepy':''}
-function kaju(){const l=lvl(),p=pf(),T=!p.auto?[p.b1,p.b2,p.ac]:l<5?['#9fe8ff55','#00F0FF33','#00F0FF']:l<10?['#f4f7fb','#9aa7b8','#00F0FF']:l<20?['#fff1c2','#d99c1f','#FFD166']:['#e8fbff','#7be7ff','#fff'];
-return`<svg viewBox="0 0 120 120" class="kj ${mood()}"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${T[0]}"/><stop offset="1" stop-color="${T[1]}"/></linearGradient></defs>
-<g class="fl"><circle cx="60" cy="62" r="52" fill="${T[2]}" opacity=".12" class="pu"/>
-<path d="M52 26L44 8M68 26L76 8" stroke="${T[2]}" stroke-width="2"/><circle cx="44" cy="8" r="3" fill="${T[2]}" class="pu"/><circle cx="76" cy="8" r="3" fill="${T[2]}" class="pu"/>
-<ellipse cx="18" cy="58" rx="7" ry="14" fill="none" stroke="${T[2]}" stroke-dasharray="3 3" class="pu"/><ellipse cx="102" cy="58" rx="7" ry="14" fill="none" stroke="${T[2]}" stroke-dasharray="3 3" class="pu"/>
-${p.shape=='round'?'<circle cx="60" cy="60" r="36"':p.shape=='square'?'<rect x="26" y="26" width="68" height="68" rx="14"':'<rect x="32" y="32" width="56" height="56" rx="8" transform="rotate(45 60 60)"'} fill="url(#kg)" stroke="${T[2]}" stroke-width="2" ${l<5&&p.auto?'stroke-dasharray="4 3"':''}/>
-<rect class="eye" x="45" y="54" width="11" height="10" rx="3" fill="${p.eye}"/><rect class="eye" x="64" y="54" width="11" height="10" rx="3" fill="${p.eye}"/>
-<path d="M52 72Q60 79 68 72" stroke="#0B0E14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-${l>=5?`<path d="M46 84L60 92L74 84" stroke="${T[2]}" stroke-width="2" fill="none"/>`:''}${l>=10?`<circle cx="60" cy="84" r="4" fill="#FFD166"/>`:''}${l>=20?`<path d="M44 26L50 12L60 22L70 12L76 26Z" fill="#FFD166"/>`:''}
-${acc(p.acc)}${mood()?'<text x="88" y="28" fill="#00F0FF" font-size="12">z</text>':''}</g></svg>`}
+const E=(x,y)=>`<rect class="eye" x="${x}" y="${y}" width="11" height="10" rx="3" fill="var(--c)"/>`;
+const AVN={kaju:'Cyber Kaju Katli',core:'Arc Core AI',fox:'Cyber Fox',owl:'Mecha Owl',samurai:'Shinobi Bot',panda:'Astro Panda'};
+const AV={kaju:l=>{const t=l<5?['#9fe8ff55','#00F0FF33']:l<10?['#f4f7fb','#9aa7b8']:['#fff1c2','#d99c1f'];return`<defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t[0]}"/><stop offset="1" stop-color="${t[1]}"/></linearGradient></defs><path d="M52 26L44 8M68 26L76 8" stroke="var(--c)" stroke-width="2"/><circle cx="44" cy="8" r="3" fill="var(--c)" class="pu"/><circle cx="76" cy="8" r="3" fill="var(--c)" class="pu"/><ellipse cx="18" cy="58" rx="7" ry="14" fill="none" stroke="var(--c)" stroke-dasharray="3 3" class="pu"/><ellipse cx="102" cy="58" rx="7" ry="14" fill="none" stroke="var(--c)" stroke-dasharray="3 3" class="pu"/><rect x="32" y="32" width="56" height="56" rx="8" transform="rotate(45 60 60)" fill="url(#kg)" stroke="var(--c)" stroke-width="2"/>${E(45,54)}${E(64,54)}<path d="M52 72Q60 79 68 72" stroke="#0B0E14" stroke-width="2.5" fill="none" stroke-linecap="round"/>${l>=5?'<path d="M46 84L60 92L74 84" stroke="var(--c)" stroke-width="2" fill="none"/>':''}${l>=10?'<circle cx="60" cy="84" r="4" fill="#FFD166"/>':''}`},
+core:()=>`<circle cx="60" cy="60" r="46" fill="none" stroke="var(--c)" stroke-width="2" stroke-dasharray="7 5" style="transform-origin:60px 60px;animation:sp 9s linear infinite"/><circle cx="60" cy="60" r="34" fill="none" stroke="var(--g)" stroke-width="2" stroke-dasharray="3 6" style="transform-origin:60px 60px;animation:sp 6s linear infinite reverse"/><circle cx="60" cy="60" r="22" fill="var(--c)" opacity=".85" class="pu"/><circle cx="60" cy="60" r="12" fill="#fff"/><rect class="eye" x="52" y="57" width="6" height="7" rx="2" fill="#0B0E14"/><rect class="eye" x="62" y="57" width="6" height="7" rx="2" fill="#0B0E14"/>`,
+fox:()=>`<path d="M22 58L28 12L54 36ZM98 58L92 12L66 36Z" fill="var(--c)" opacity=".85"/><path d="M24 54L60 112L96 54L60 30Z" fill="#1a2230" stroke="var(--c)" stroke-width="2"/><path d="M60 112L42 78H78Z" fill="#e8eef7"/><path class="eye" d="M38 60l14 4-14 6z" fill="var(--g)"/><path class="eye" d="M82 60l-14 4 14 6z" fill="var(--g)"/><circle cx="60" cy="100" r="4" fill="var(--c)"/>`,
+owl:()=>`<path d="M28 24L40 44H80L92 24V90Q92 112 60 114Q28 112 28 90Z" fill="#1a2230" stroke="var(--c)" stroke-width="2"/><rect x="34" y="50" width="52" height="24" rx="12" fill="#06090f" stroke="var(--c)"/><circle class="eye" cx="49" cy="62" r="7" fill="var(--c)"/><circle class="eye" cx="71" cy="62" r="7" fill="var(--c)"/><path d="M55 80L60 90L65 80Z" fill="var(--g)"/><path d="M44 98h32M49 104h22" stroke="var(--c)" opacity=".5"/>`,
+samurai:()=>`<path d="M44 28L32 4L54 22ZM76 28L88 4L66 22Z" fill="var(--g)"/><path d="M26 44Q60 8 94 44Z" fill="#1a2230" stroke="var(--c)" stroke-width="2"/><rect x="30" y="40" width="60" height="56" rx="12" fill="#1a2230" stroke="var(--c)" stroke-width="2"/><rect x="36" y="54" width="48" height="16" rx="4" fill="#06090f"/><rect class="eye" x="43" y="58" width="12" height="7" rx="2" fill="var(--c)"/><rect class="eye" x="65" y="58" width="12" height="7" rx="2" fill="var(--c)"/><path d="M42 78h36v10H42z" fill="var(--ln)" stroke="var(--c)"/><path d="M38 100h44l8 14H30z" fill="var(--c)" opacity=".7"/>`,
+panda:()=>`<circle cx="28" cy="28" r="14" fill="#10141c"/><circle cx="92" cy="28" r="14" fill="#10141c"/><circle cx="60" cy="64" r="42" fill="#f4f7fb" stroke="var(--c)" stroke-width="3"/><ellipse cx="44" cy="62" rx="10" ry="13" fill="#10141c" transform="rotate(20 44 62)"/><ellipse cx="76" cy="62" rx="10" ry="13" fill="#10141c" transform="rotate(-20 76 62)"/><circle class="eye" cx="45" cy="61" r="4" fill="#fff"/><circle class="eye" cx="75" cy="61" r="4" fill="#fff"/><ellipse cx="60" cy="78" rx="6" ry="4" fill="#10141c"/><path d="M18 66Q18 18 60 18Q102 18 102 66" fill="var(--c)" opacity=".16" stroke="var(--c)" stroke-width="2"/>`};
+function kaju(){const p=pf(),l=lvl(),m=mood(),hx='<polygon points="60,6 106,32 106,88 60,114 14,88 14,32"';let b;
+if(p.av=='custom'&&IMG.pet)b=`<defs><clipPath id="hx">${hx}/></clipPath></defs><image href="${IMG.pet}" x="14" y="6" width="92" height="108" preserveAspectRatio="xMidYMid slice" clip-path="url(#hx)"/>${hx} fill="none" stroke="var(--c)" stroke-width="3"/>`;else b=(AV[p.av]||AV.kaju)(l);
+return`<svg viewBox="0 0 120 120" class="kj ${m}"><g class="fl"><circle cx="60" cy="62" r="55" fill="${l>=10?'var(--g)':'var(--c)'}" opacity=".12" class="pu"/>${b}${l>=20?'<path d="M44 14L50 2L60 10L70 2L76 14Z" fill="#FFD166"/>':''}${m?'<text x="92" y="22" fill="var(--c)" font-size="12">z z</text>':''}</g></svg>`}
 function tips(){const t=[],h=new Date().getHours(),T=td();
 if(mood())t.push("Zzz… it's late. Rest is part of the syllabus.");
 if(!wDone(T))t.push(h<12?"Morning! A workout log is +60 XP waiting.":"No workout logged today. Even 10 push-ups counts.");else t.push(`Workout logged! ${wStreak()}-day streak. 🔥`);
@@ -101,7 +95,7 @@ const V={};
 V.cmd=()=>{const r=ready(),l=lvl(),lo=100*(l-1)**2,hi=100*l*l,h=new Date().getHours(),T=td();
 const tk=D.td.filter(t=>!t.done).sort((a,b)=>'HML'.indexOf(a.p)-'HML'.indexOf(b.p)).slice(0,3);
 return`<div class="cd"><div class="row sp"><div><div class="m" id="clk"></div><div class="big">${h<12?'Good morning':h<18?'Good afternoon':'Good evening'}, ${esc(pf().you)}</div></div></div>
-<div class="row" style="justify-content:center;margin-top:8px"><svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="52" fill="none" stroke="#1e2633" stroke-width="10"/><circle cx="65" cy="65" r="52" fill="none" stroke="#00F0FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="${r*326.7} 327" transform="rotate(-90 65 65)" style="filter:drop-shadow(0 0 6px #00F0FF);transition:stroke-dasharray .6s"/><text x="65" y="66" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">${Math.round(r*100)}%</text><text x="65" y="84" text-anchor="middle" fill="#7d8aa0" font-size="10">DAILY READINESS</text></svg></div></div>
+<div class="row" style="justify-content:center;margin-top:8px"><svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="52" fill="none" stroke="#1e2633" stroke-width="10"/><circle cx="65" cy="65" r="52" fill="none" stroke="var(--c)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${r*326.7} 327" transform="rotate(-90 65 65)" style="filter:drop-shadow(0 0 6px var(--c));transition:stroke-dasharray .6s"/><text x="65" y="66" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">${Math.round(r*100)}%</text><text x="65" y="84" text-anchor="middle" fill="#7d8aa0" font-size="10">DAILY READINESS</text></svg></div></div>
 <div class="cd"><div class="row" onclick="tap()">${kaju()}<div class="bub" id="bub">Tap me, ${esc(pf().you)}.</div></div><button class="p" style="width:100%;margin-top:8px" onclick="chat()">Talk to ${esc(pf().pet)}</button></div>
 <div class="cd"><div class="row sp"><b>Lv ${l} · ${rank(l)}</b><span class="m">${D.xp} XP</span></div>${bar((D.xp-lo)/(hi-lo))}
 ${Object.entries(D.sk).map(([k,v])=>`<div class="m row sp"><span>${k}</span><span>Lv ${Math.floor(Math.sqrt(v/50))+1}</span></div>${bar((v-50*Math.floor(Math.sqrt(v/50))**2)/(50*(2*Math.floor(Math.sqrt(v/50))+1)),'var(--g)')}`).join('')}</div>
@@ -162,50 +156,103 @@ function closeM(){$('#mdl').innerHTML=''}
 function quick(){$('#mdl').innerHTML=`<div class="md" onclick="if(event.target==this)closeM()"><div><h3>QUICK ACTION</h3><div class="g2">
 <button onclick="closeM();let v=prompt('Amount ₹');if(v){let n=prompt('Note')||'';addExp(+v,guessCat(n.toLowerCase()),n)}">₹ Expense</button><button onclick="closeM();let v=prompt('Task');if(v)addTask(v,'M')">☑ Task</button>
 <button onclick="closeM();let v=prompt('Homework');if(v)addHw(v,SYL[0][0],td(1))">✎ Homework</button><button onclick="closeM();chat()">💬 Talk to ${esc(pf().pet)}</button></div></div></div>`}
-function settings(){$('#mdl').innerHTML=`<div class="md" onclick="if(event.target==this)closeM()"><div><h3>SETTINGS</h3>${personalize()}<div class="m">Google Cloud OAuth Client ID</div><input id="cid" style="width:100%;margin:6px 0" value="${esc(cid)}" placeholder="xxxx.apps.googleusercontent.com">
-<button class="p" style="width:100%" onclick="connect()">Connect Google Drive</button><div class="m" style="margin:10px 0 4px">Status: ${token?'connected (token in RAM)':'not connected'}</div>
-<div class="row"><label class="m">Daily ₹ <input id="ld" type="number" value="${D.lim.d}"></label><label class="m">Monthly ₹ <input id="lm" type="number" value="${D.lim.m}"></label></div>
-<button style="margin-top:8px;width:100%" onclick="D.lim={d:+$('#ld').value||500,m:+$('#lm').value||10000};mark();closeM();render()">Save limits</button></div></div>`}
+function settings(){$('#mdl').innerHTML=`<div class="md" onclick="if(event.target==this)closeM()"><div><h3>SETTINGS</h3><div id="cust">${cust()}</div>
+<h3 style="margin-top:12px">BUDGET LIMITS</h3><div class="row"><label class="m">Daily ₹ <input id="ld" type="number" value="${D.lim.d}"></label><label class="m">Monthly ₹ <input id="lm" type="number" value="${D.lim.m}"></label></div>
+<button style="margin:8px 0;width:100%" onclick="D.lim={d:+$('#ld').value||500,m:+$('#lm').value||10000};mark();closeM();render()">Save limits</button>
+<h3>DATA (stored only on this phone)</h3><div class="row"><button onclick="exportJ()">Export JSON</button><button onclick="$('#imp').click()">Import JSON</button><input id="imp" type="file" accept=".json,application/json" hidden onchange="importJ(this.files[0])"></div>
+<button class="x" style="margin-top:8px" onclick="if(confirm('Erase ALL data on this device?')){localStorage.removeItem(LS);Promise.all([idb('readwrite','pet'),idb('readwrite','icon')]).then(()=>location.reload())}">Erase all data</button></div></div>`}
 function chat(){$('#mdl').innerHTML=`<div class="md" onclick="if(event.target==this)closeM()"><div><h3>${esc(pf().pet).toUpperCase()} // COMM LINK</h3><div class="ch" id="ch"></div><div class="row"><input id="ci" placeholder="Spent 120 on coffee…" onkeydown="if(event.key=='Enter')send()"><button class="p" onclick="send()">Send</button></div></div></div>`;drawChat()}
-function drawChat(){const c=$('#ch');if(c){c.innerHTML=CHAT.map(m=>`<div class="${m.k?'kb':'me'}">${m.k?'◈ ':''}${esc(m.t)}</div>`).join('');c.scrollTop=1e5}}
-function send(){const i=$('#ci'),t=i.value.trim();if(!t)return;CHAT.push({t});CHAT.push({k:1,t:intent(t)});i.value='';drawChat();render()}
-function intent(s){const l=s.toLowerCase().replace(/₹/g,''),T=td();let m;
-if(m=l.match(/(?:spent|spend|paid)\s*(\d+(?:\.\d+)?)\s*(?:rs|rupees)?\s*(?:on|for)?\s*(.*)/)){addExp(+m[1],guessCat(m[2]),m[2]);return`Logged ₹${m[1]}${m[2]?' for '+m[2]:''}. Today: ₹${spent(T)} of ₹${D.lim.d}. ${spent(T)>D.lim.d?'Over budget — damage control mode.':'Still within budget. Smooth.'}`}
-if(m=l.match(/(?:completed|did|done)\s+(\d+)\s+(.+)/)){const n=m[2].replace(/s$/,'s').replace(/^./,c=>c.toUpperCase());logEx(n,1,+m[1],0);return`${m[1]} ${m[2]} on the board. Workout streak: ${wStreak()} day(s). Impressive, ${pf().you}.`}
-if(m=s.match(/add (?:homework|hw):?\s*(.+)/i)){addHw(m[1],SYL[0][0],td(1));return`Homework added: “${m[1]}”, due tomorrow.`}
-if(m=s.match(/add (?:task|todo):?\s*(.+)/i)){addTask(m[1],'M');return`Task logged: “${m[1]}”.`}
-if(m=l.match(/(?:revised|revision|finished|studied|completed)\s+(?:chapter\s+)?(.+)/)){const k=m[1].replace(/[^a-z0-9]/g,'');
-for(let i=0;i<D.ca.length;i++)for(let j=0;j<D.ca[i].length;j++)if(k.length>1&&D.ca[i][j].n.toLowerCase().replace(/[^a-z0-9]/g,'').includes(k)){const c=D.ca[i][j];if(c.s<4){c.s++;award(40,'Chapter Revised!','Academics');render()}return`${c.n} → ${ST[c.s]}. Knowledge acquired.`}
-return`I couldn't find “${m[1]}” in the syllabus. Add it as a chapter first.`}
-if(/how.*(doing|going)|status|today/.test(l))return`Readiness ${Math.round(ready()*100)}%. Study ${studyMin(T)} min, habits ${hDone()}/${D.hb.length}, workout ${wDone(T)?'done':'pending'}, spend ₹${spent(T)}. Level ${lvl()} ${rank(lvl())}.`;
-return`Try: “Spent 120 on coffee”, “Completed 25 pushups”, “Add homework: Revise AS-15”, “Add task: …”, “Revised AS 15”, or “How am I doing today?”`}
+function drawChat(){const c=$('#ch');if(c){c.innerHTML=CHAT.map(m=>`<div class="${m.k?'kb':'me'}">${m.k?'◈ ':''}${esc(m.t)}</div>`).join('')+`<div class="row" style="margin-top:6px">${CHIPS.map(x=>`<button class="s" data-t="${esc(x)}" onclick="send(this.dataset.t)">${esc(x)}</button>`).join('')}</div>`;c.scrollTop=1e5}}
+function send(t){const i=$('#ci');t=(typeof t=='string'?t:i.value).trim();if(!t)return;CHAT.push({t});CHIPS=[];const r=intent(t);CHIPS=chipsFor();CHAT.push({k:1,t:r});if(i)i.value='';drawChat();render()}
+function chipsFor(){const T=td(),a=[];if(!wDone(T))a.push('Did 20 pushups');const h=D.hb.find(x=>!x.d.includes(T));if(h)a.push('Habit done: '+h.n);if(D.hw.some(x=>!x.done))a.push('What are my pending tasks?');if(!D.xe.some(e=>e.d==T))a.push('Spent 20 on chai');if(!studyMin(T))a.push('What should I do next?');a.push('How am I doing?','Motivate me','How much syllabus is left?');return[...new Set(a)].slice(0,3)}
+const SUBK=[[/tax|gst|itc|tds|44ab|income|capital gain|salar/,2],[/\blaw|compan|contract|negotiable|llp|\bact\b/,1],[/cost|marginal|budget|standard|abc|overhead/,3],[/audit|ethic|\bsa \d|caro/,4],[/\bfm\b|\bsm\b|financ|strateg|ratio|leverage|working capital/,5]];
+const guessSub=t=>{t=t.toLowerCase();for(const[r,i]of SUBK)if(r.test(t))return i;return 0};
+function findCh(q){q=q.toLowerCase();let m=q.match(/chapter\s*(\d+)\s*(?:of|in|from)?\s*(.*)/);if(m){const i=guessSub(m[2]||''),c=D.ca[i][+m[1]-1];if(c)return[i,+m[1]-1]}
+const k=q.replace(/[^a-z0-9]/g,'');if(k.length>2)for(let i=0;i<D.ca.length;i++)for(let j=0;j<D.ca[i].length;j++)if(D.ca[i][j].n.toLowerCase().replace(/[^a-z0-9]/g,'').includes(k))return[i,j];
+const w=q.split(/\W+/).filter(x=>x.length>2&&!/the|and|chapter|from|with|for|today/.test(x));let b=null,bs=0;D.ca.forEach((p,i)=>p.forEach((c,j)=>{const n=c.n.toLowerCase(),s=w.filter(x=>n.includes(x)).length;if(s>bs){bs=s;b=[i,j]}}));return b}
+function habitMatch(q){const w=q.split(/\W+/).filter(x=>x.length>3);let b=-1,bs=0;D.hb.forEach((h,i)=>{const n=h.n.toLowerCase(),s=w.filter(x=>n.includes(x)).length;if(s>bs){bs=s;b=i}});return b}
+function doHb(i){const h=D.hb[i],T=td();if(h.d.includes(T))return`“${h.n}” is already checked today.`;h.d.push(T);award(15,'Habit Locked In!','Discipline');render();return`“${h.n}” checked off. Streak: ${hStreak(h)} day(s).`}
+function nextUp(){const T=td(),hw=D.hw.filter(x=>!x.done).sort((a,b)=>a.d<b.d?-1:1)[0];if(hw)return`Clear homework first: “${hw.t}” (due ${hw.d}).`;if(!studyMin(T))return'Start a 25-min focus session in CA Study — +40 XP.';if(!wDone(T))return'Log a quick workout — even 10 push-ups protects the streak.';const h=D.hb.find(x=>!x.d.includes(T));if(h)return`Tick off “${h.n}” — +15 XP.`;const t=D.td.find(x=>!x.done);if(t)return`Knock out: “${t.t}”.`;return'All fronts clear. Revise a chapter for bonus XP.'}
+const exName=w=>/push/.test(w)?'Push-ups':/pull/.test(w)?'Pull-ups':/squat/.test(w)?'Squats':/plank/.test(w)?'Planks':/curl/.test(w)?'Dumbbell curls':w.replace(/^./,c=>c.toUpperCase());
+const EXW='push[\\s-]?ups?|pull[\\s-]?ups?|chin[\\s-]?ups?|squats?|planks?|(?:dumbbell )?curls?|dips?|lunges?|burpees?|crunches|sit[\\s-]?ups?';
+function intent(s){const l=s.toLowerCase().replace(/₹|\brs\.?\b|rupees?|\binr\b/g,' ').replace(/\s+/g,' ').trim(),T=td(),y=pf().you,hi=new Date().getHours();let m;
+if(m=s.match(/^\s*(?:note|notes|jot(?: down)?)\s*[:\-]\s*(.+)/i)){const i=guessSub(m[1]);D.notes.unshift({t:m[1].trim(),s:SYL[i][0],d:T});mark();render();return`Noted under ${SYL[i][0]}. Future you says thanks.`}
+if(m=s.match(/^\s*(?:add\s+)?(?:homework|hw|assignment)\s*[:\-]?\s*(.+)/i)){const i=guessSub(m[1]);addHw(m[1].trim(),SYL[i][0],td(1));return`Homework logged under ${SYL[i][0]}: “${m[1].trim()}”, due tomorrow.`}
+if(m=s.match(/^\s*(?:add\s+(?:a\s+)?(?:task|todo|to-do)|remind me to|reminder|task|todo)\s*[:\-]?\s*(.+)/i)){let t=m[1].trim();const tm=/\btomorrow\b/i.test(t),p=/urgent|asap|important/i.test(t)?'H':'M';t=t.replace(/\btomorrow\b/i,'').trim();D.td.push({t,p,done:false,date:tm?td(1):T});mark();render();return`Task locked in: “${t}”${tm?' for tomorrow':''}${p=='H'?' (High priority)':''}.`}
+const xp=(a,c)=>{addExp(a,guessCat(c),c.trim());return`Logged ₹${a}${c.trim()?' for '+c.trim():''}. Today: ₹${spent(T)} of ₹${D.lim.d}. ${spent(T)>D.lim.d?'Over budget — damage control mode.':'Still within budget. Smooth.'}`};
+if(m=l.match(/(?:spent|spend|paid|pay|expense|kharcha|kharch|bought|gave)\s*(\d+(?:\.\d+)?)\s*(?:on|for|to|ka|ke liye)?\s*(.*)/))return xp(+m[1],m[2]);
+if(m=l.match(/(?:spent|paid|expense|bought)\s+(?:on|for)\s+([a-z ]+?)\s+(\d+(?:\.\d+)?)$/))return xp(+m[2],m[1]);
+if(m=l.match(/(\d+(?:\.\d+)?)\s*(?:ka|ki|ke)\s+([a-z ]+)/))return xp(+m[1],m[2]);
+if(m=l.match(/^([a-z ]+?)\s+(?:pe|par|me|mein)\s+(\d+(?:\.\d+)?)/))return xp(+m[2],m[1]);
+const lg=(n,sets,reps)=>{if(!D.ex.includes(n))D.ex.push(n);logEx(n,sets,reps,0);return`${sets>1?sets+'×':''}${reps} ${n.toLowerCase()} logged. Streak: ${wStreak()} day(s). Impressive, ${y}.`};
+if(m=l.match(new RegExp('(\\d+)\\s*sets?\\s*(?:of|x)\\s*(\\d+)\\s*('+EXW+')')))return lg(exName(m[3]),+m[1],+m[2]);
+if(m=l.match(new RegExp('(\\d+)\\s*('+EXW+')')))return lg(exName(m[2]),1,+m[1]);
+if(m=l.match(new RegExp('('+EXW+')\\s*(\\d+)')))return lg(exName(m[1]),1,+m[2]);
+if(/(finished|did|done|completed|logged|hit)\b.*(workout|gym|exercise|training)|worked out|workout (done|complete)/.test(l)&&!/\?|streak/.test(l))return lg('Workout session',1,1);
+if(m=l.match(/^([a-z][a-z ]{1,24}?)\s+(\d+(?:\.\d+)?)$/)){if(/chai|tea|coffee|lunch|dinner|snack|samosa|maggi|auto|metro|cab|bus|petrol|fuel|xerox|print|recharge|book|pen|juice|canteen|food|mess|netflix|spotify/.test(m[1]))return xp(+m[2],m[1])}
+if(/habit/.test(l)&&/(done|complete|check|did|finish)/.test(l)){const i=habitMatch(l.replace(/habits?|done|complete\w*|check\w*|did|finish\w*/g,''));return i>=0?doHb(i):'Which habit? Yours: '+D.hb.map(h=>h.n).join(', ')+'.'}
+if(m=l.match(/(?:drank|drink|had|piya|pi liya|piyo)\s*(\d+(?:\.\d+)?)\s*(?:l|litres?|liters?|ltr)\b.*water|water\s*(\d+(?:\.\d+)?)\s*(?:l|litres?|liters?)/)){const v=+(m[1]||m[2]),i=D.hb.findIndex(h=>/water/i.test(h.n));if(i<0)return'No water habit yet — add one in Habits.';return v>=3?doHb(i)+` ${v}L — hydrated.`:`${v}L down — ${(3-v).toFixed(1)}L to go for the 3L target.`}
+if(m=l.match(/^(?:i\s+)?(?:finished|completed|revised|revision of|revision|covered|studied|padh liya|done with)\s+(?:chapter\s+)?(.+)/)){const f=findCh(m[0].replace(/^(i\s+)?(finished|completed|revised|revision of|revision|covered|studied|padh liya|done with)\s+/,''));
+if(f){const c=D.ca[f[0]][f[1]];if(c.s<4){c.s++;award(40,'Chapter Revised!','Academics');render()}return`${c.n} → ${ST[c.s]}. Knowledge acquired.`}return`I couldn't find “${m[1]}” in the syllabus. Add it as a chapter in CA Study first.`}
+if(/how much.*(spen|spent)|(spend|spent|expenses?|kharch\w*).*(today|so far|aaj)|^budget/.test(l)){const e=spent(T);return`Today: ₹${e} of ₹${D.lim.d}${e>D.lim.d?' — over budget':e>D.lim.d*.7?' — careful':' — comfortable'}. Month: ₹${monthSpent()} of ₹${D.lim.m}.`}
+if(/streak/.test(l)){if(/habit/.test(l))return D.hb.map(h=>`${h.n}: ${hStreak(h)}d`).join(' · ');return`Workout streak: ${wStreak()} day(s)${wDone(T)?', today logged. 🔥':' — log something today to keep it alive.'}`}
+if(/syllabus|how much.*(left|remaining)|progress/.test(l))return`${Math.round((1-caPct())*100)}% of the syllabus is still open. ${SYL.map((p,i)=>`${p[0].split(' ')[0]} ${Math.round(caPct(i+1)*100)}%`).join(' · ')}`;
+if(/(pending|open|left|remaining|my|what).*(task|todo|to-do|homework|\bhw\b|assignment)/.test(l)){const t=D.td.filter(x=>!x.done),h=D.hw.filter(x=>!x.done);return(t.length||h.length)?`Tasks: ${t.map(x=>`[${x.p}] ${x.t}`).join('; ')||'none'}. Homework: ${h.map(x=>`${x.t} (due ${x.d})`).join('; ')||'none'}.`:`Nothing pending. Suspiciously organised, ${y}.`}
+if(/^(hey+|hi+|hello+|yo+|sup|namaste|oye|hola)\b/.test(l))return`${hi<12?'Good morning':hi<18?'Good afternoon':'Good evening'}, ${y}. Readiness ${Math.round(ready()*100)}%. ${nextUp()}`;
+if(/good ?night|\bgn\b|going to sleep|so ja/.test(l))return`Night, ${y}. ${wDone(T)?'Streak secured.':'Log a workout before midnight if you can.'} Recharging protocol engaged. 🌙`;
+if(/tired|exhaust|sleepy|lazy|bored|stress|demotivat|low energy|thak/.test(l))return`Rough patch, ${y}? Valid. Micro-mission: five minutes, one small thing. ${nextUp()} Then rest, zero guilt.`;
+if(/motivat|inspire|pump me|cheer/.test(l))return`Level ${lvl()} ${rank(lvl())}, ${D.xp} XP, ${wStreak()}-day streak. CA Inter isn't cleared by motivation — it's cleared by a boring Tuesday revision. ${nextUp()}`;
+if(/roast/.test(l))return!wDone(T)?`No workout yet and ${studyMin(T)} study minutes? Even my pixels are working harder, ${y}.`:studyMin(T)<30?`Gym done but ${studyMin(T)} min of study? Strong arms won't sign the audit report.`:`I tried to roast you but you're annoyingly on track. Fine. Hydrate.`;
+if(/what.*next|what should i do|suggest|kya karu/.test(l))return nextUp();
+if(/\blevel\b|\bxp\b|\brank\b/.test(l)){const L=lvl();return`Level ${L} · ${rank(L)} · ${D.xp} XP. ${Math.round(100*L*L-D.xp)} XP to Level ${L+1}. Skills: ${Object.entries(D.sk).map(([k,v])=>k+' '+v).join(', ')}.`}
+if(/who are you|what are you|your name|introduce|what can you do|^help/.test(l))return`I'm ${pf().pet}, your tactical companion at ${pf().app}. I log expenses, workouts, habits, tasks, homework and notes, tick off chapters and report stats. Try “chai 20”, “3 sets of 15 squats”, “finished AS 15” or “status report”.`;
+if(/status|how am i|how.?s it going|report|how.*doing|^today/.test(l))return`Readiness ${Math.round(ready()*100)}%. Study ${studyMin(T)} min, habits ${hDone()}/${D.hb.length}, workout ${wDone(T)?'done':'pending'}, spend ₹${spent(T)}. Level ${lvl()} ${rank(lvl())}. ${nextUp()}`;
+return`Didn't quite catch that, ${y} — I'm sharp, not psychic. Here's what you're behind on, tap one:`}
 // ---------- streak card ----------
+const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function card(){const c=document.createElement('canvas');c.width=900;c.height=500;const x=c.getContext('2d');
-x.fillStyle='#0B0E14';x.fillRect(0,0,900,500);x.strokeStyle='#00F0FF';x.lineWidth=3;x.strokeRect(20,20,860,460);
-x.fillStyle='#00F0FF';x.font='bold 28px monospace';x.fillText((pf().app+' // '+pf().pet).toUpperCase(),50,75);
-x.fillStyle='#FFD166';x.font='bold 64px monospace';x.fillText(`LV ${lvl()} · ${rank(lvl())}`,50,170);x.fillStyle='#E6EDF3';x.font='30px monospace';x.fillText(`${D.xp} XP`,50,215);
-const l=lvl(),lo=100*(l-1)**2,hi=100*l*l;x.fillStyle='#1e2633';x.fillRect(50,235,800,16);x.fillStyle='#00F0FF';x.fillRect(50,235,800*(D.xp-lo)/(hi-lo),16);
+x.fillStyle=cv('--bg');x.fillRect(0,0,900,500);x.strokeStyle=cv('--c');x.lineWidth=3;x.strokeRect(20,20,860,460);
+x.fillStyle=cv('--c');x.font='bold 28px monospace';x.fillText((pf().app+' // '+pf().pet).toUpperCase(),50,75);
+x.fillStyle=cv('--g');x.font='bold 64px monospace';x.fillText(`LV ${lvl()} · ${rank(lvl())}`,50,170);x.fillStyle='#E6EDF3';x.font='30px monospace';x.fillText(`${D.xp} XP`,50,215);
+const l=lvl(),lo=100*(l-1)**2,hi=100*l*l;x.fillStyle='#1e2633';x.fillRect(50,235,800,16);x.fillStyle=cv('--c');x.fillRect(50,235,800*(D.xp-lo)/(hi-lo),16);
 x.fillStyle='#E6EDF3';x.font='30px monospace';[`Workout streak: ${wStreak()} days`,`Best habit streak: ${Math.max(0,...D.hb.map(hStreak))} days`,`CA syllabus: ${Math.round(caPct()*100)}% complete`,`Readiness today: ${Math.round(ready()*100)}%`].forEach((t,i)=>x.fillText(t,50,310+i*45));
 x.fillStyle='#7d8aa0';x.font='20px monospace';x.fillText(td(),50,465);
 c.toBlob(async b=>{const f=new File([b],'kaju-streak.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'My streak'});return}catch(e){}}
 const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kaju-streak.png';a.click()})}
-// ---------- personalization ----------
-const DEF={app:'J.A.R.V.I.S',pet:'Kaju Katli',you:'Commander',logo:'◉',img:'',auto:1,b1:'#f4f7fb',b2:'#9aa7b8',ac:'#00F0FF',eye:'#00F0FF',shape:'diamond',acc:'none'};
+// ---------- customization ----------
+const DEF={app:'J.A.R.V.I.S',pet:'Kaju Katli',you:'Commander',av:'kaju',th:'cyan',ic:'cyan'};
 const pf=()=>({...DEF,...D.prof});
-function acc(a){return a=='glasses'?'<path d="M41 51h18v16H41zM61 51h18v16H61zM59 58h2" stroke="#fff" fill="none" stroke-width="2"/>':a=='bow'?'<path d="M60 30l13-8v16zM60 30l-13-8v16z" fill="#ff7ab6"/><circle cx="60" cy="30" r="3" fill="#ff4d8d"/>':a=='hat'?'<path d="M44 30h32l-7-17H51z" fill="#7c5cff"/><rect x="42" y="29" width="36" height="4" fill="#FFD166"/>':''}
-function head(){const p=pf();$('#hd').innerHTML=(p.img?`<img src="${p.img}" alt="" style="height:22px;width:22px;object-fit:cover;vertical-align:middle;border-radius:5px"> `:esc(p.logo)+' ')+esc(p.app)+` <span class="m">// ${esc(p.pet.split(' ')[0])}</span>`;document.title=p.app}
-function setP(k,v){D.prof={...pf(),[k]:v};mark();head();render();const e=$('#pv');if(e)e.innerHTML=kaju()}
-function logoImg(f){if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const m=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,96,96);setP('img',c.toDataURL('image/png'))};i.src=r.result};r.readAsDataURL(f)}
-function personalize(){const p=pf(),o=(c,l)=>l.map(([v,n])=>`<option value="${v}" ${String(c)==String(v)?'selected':''}>${n}</option>`).join(''),t=(k,l)=>`<label class="m">${l}<input value="${esc(p[k])}" onchange="setP('${k}',this.value)"></label>`,c=(k,l)=>`<label class="m">${l}<input type="color" value="${p[k]}" onchange="setP('${k}',this.value)"></label>`;
-return`<h3>PERSONALIZE</h3><div class="pv" id="pv">${kaju()}</div><div class="g2">${t('app','App name')}${t('pet','Pet name')}${t('you','Your name')}${t('logo','Logo (emoji / text)')}</div>
-<div class="row" style="margin:8px 0"><label class="m">Logo image <input type="file" accept="image/*" onchange="logoImg(this.files[0])"></label><button class="s" onclick="setP('img','')">Remove image</button></div>
-<div class="g2"><label class="m">Shape<select onchange="setP('shape',this.value)">${o(p.shape,[['diamond','Diamond'],['round','Round'],['square','Square']])}</select></label>
-<label class="m">Accessory<select onchange="setP('acc',this.value)">${o(p.acc,[['none','None'],['glasses','Glasses'],['bow','Bow'],['hat','Hat']])}</select></label>
-<label class="m">Body style<select onchange="setP('auto',+this.value)">${o(p.auto,[[1,'Evolves with level'],[0,'Custom colours']])}</select></label>${c('eye','Eyes')}${c('b1','Body (light)')}${c('b2','Body (dark)')}${c('ac','Glow / accent')}</div>
-<button class="s" style="margin:8px 0" onclick="D.prof={};mark();head();render();settings()">Reset to defaults</button><hr style="border-color:#232c3b">`}
+const TH={cyan:['Jarvis Cyan','#0B0E14','#141923','#1e2633','#0d121b','#00F0FF','#FFD166','#ff4d5e'],stark:['Stark Gold & Crimson','#0D0A0B','#1a1214','#2a1c20','#120c0e','#FFD166','#FF3B5C','#FF3B5C'],titan:['Stealth Titanium','#101216','#1a1d23','#262a32','#0c0e12','#E2E8F0','#94a3b8','#ff6b6b'],matrix:['Matrix Emerald','#080F0C','#0f1a15','#16281f','#0a130f','#00E676','#b2ff59','#ff5252'],ame:['Royal Amethyst','#0D0B14','#17132a','#271f3d','#100d1c','#B388FF','#FF6B9D','#FF6B9D']};
+const ICS={cyan:['#0B0E14','#00F0FF','d','Cyan Diamond'],gold:['#0D0A0B','#FFD166','a','Gold Arc'],crimson:['#0a0a0c','#FF3B5C','s','Crimson Stealth'],emerald:['#080F0C','#00E676','m','Emerald Matrix']};
+function applyTheme(){const t=TH[pf().th]||TH.cyan,r=document.documentElement.style;['--bg','--card','--ln','--in','--c','--g','--r'].forEach((k,i)=>r.setProperty(k,t[i+1]));$('meta[name=theme-color]').content=t[1]}
+function mkIcon(s,k){const[b,f,t]=ICS[k]||ICS.cyan,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d'),m=s/2;x.fillStyle=b;x.fillRect(0,0,s,s);x.strokeStyle=f;x.fillStyle=f;x.lineWidth=s/32;
+if(t=='d'){x.beginPath();x.moveTo(m,s*.18);x.lineTo(s*.82,m);x.lineTo(m,s*.82);x.lineTo(s*.18,m);x.closePath();x.stroke();x.fillRect(m-s*.12,m-s*.04,s*.07,s*.1);x.fillRect(m+s*.05,m-s*.04,s*.07,s*.1)}
+if(t=='a'){for(const r of[.34,.22]){x.beginPath();x.arc(m,m,s*r,0,7);x.stroke()}x.beginPath();x.arc(m,m,s*.08,0,7);x.fill()}
+if(t=='s'){x.beginPath();x.moveTo(s*.2,s*.3);x.lineTo(s*.8,s*.3);x.lineTo(s*.7,s*.75);x.lineTo(m,s*.85);x.lineTo(s*.3,s*.75);x.closePath();x.stroke();x.fillRect(s*.3,s*.45,s*.4,s*.07)}
+if(t=='m'){x.font=`bold ${s*.16}px monospace`;x.textAlign='center';for(let i=0;i<4;i++)for(let j=0;j<4;j++)x.fillText((i*j+i+j)%2,s*(.25+j*.17),s*(.3+i*.17))}
+return c.toDataURL('image/png')}
+function iconURL(s){const k=pf().ic;if(k=='custom'&&IMG.icon)return new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=s;c.getContext('2d').drawImage(i,0,0,s,s);r(c.toDataURL('image/png'))};i.src=IMG.icon});return mkIcon(s,k)}
+async function applyIcons(){ICONS=[await iconURL(192),await iconURL(512)];$('#ico').href=ICONS[0];$('#ati').href=ICONS[0];head()}
+function dlIcons(){ICONS&&ICONS.forEach((u,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=u;a.download=`icon-${[192,512][i]}.png`;a.click()},i*500))}
+function head(){const p=pf();$('#hd').innerHTML=(ICONS?`<img src="${ICONS[0]}" alt="" style="height:22px;width:22px;border-radius:5px;vertical-align:middle"> `:'')+esc(p.app)+` <span class="m">// ${esc(p.pet.split(' ')[0])}</span>`;document.title=p.app}
+function setP(k,v){D.prof={...pf(),[k]:v};mark();applyTheme();head();if(k=='ic')applyIcons();render();const e=$('#cust');if(e)e.innerHTML=cust()}
+function upImg(f,key,sz){if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=async()=>{const c=document.createElement('canvas');c.width=c.height=sz;const m=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,sz,sz);IMG[key]=c.toDataURL('image/png');try{await idb('readwrite',key,IMG[key])}catch(e){toast('Image storage failed')}setP(key=='pet'?'av':'ic','custom')};i.src=r.result};r.readAsDataURL(f)}
+function exportJ(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:2,data:D,img:IMG})],{type:'application/json'}));a.download=`jarvis-kaju-backup-${td()}.json`;a.click()}
+function importJ(f){if(!f)return;const r=new FileReader();r.onload=async()=>{try{const o=JSON.parse(r.result);D={...blank(),...(o.data||o)};for(const k of['pet','icon']){IMG[k]=o.img?.[k]||null;await idb('readwrite',k,IMG[k])}save();applyTheme();await applyIcons();render();closeM();toast('Backup restored')}catch(e){toast('Invalid backup file')}};r.readAsText(f)}
+function cust(){const p=pf(),T=(k,l)=>`<label class="m">${l}<input value="${esc(p[k])}" onchange="setP('${k}',this.value)"></label>`;
+return`<h3>CUSTOMIZATION</h3><div class="pv">${kaju()}</div><div class="g2">${T('pet','Pet name')}${T('you','Your name')}${T('app','App name')}</div>
+<h4>Pet avatar</h4><div class="gr">${Object.keys(AVN).map(k=>`<button class="${p.av==k?'on':''}" onclick="setP('av','${k}')"><svg viewBox="0 0 120 120" width="52" height="52">${AV[k](lvl())}</svg><div>${AVN[k]}</div></button>`).join('')}
+<button class="${p.av=='custom'?'on':''}" onclick="IMG.pet?setP('av','custom'):$('#pfile').click()">${IMG.pet?`<img src="${IMG.pet}" width="52" height="52" style="border-radius:50%">`:'<div style="font-size:30px">📷</div>'}<div>Custom</div></button></div>
+<button class="s" onclick="$('#pfile').click()">Upload custom pet image</button><input id="pfile" type="file" accept="image/*" hidden onchange="upImg(this.files[0],'pet',160)">
+<h4>App icon</h4><div class="gr">${Object.keys(ICS).map(k=>`<button class="${p.ic==k?'on':''}" onclick="setP('ic','${k}')"><img src="${mkIcon(64,k)}" width="52" height="52" style="border-radius:12px"><div>${ICS[k][3]}</div></button>`).join('')}
+<button class="${p.ic=='custom'?'on':''}" onclick="IMG.icon?setP('ic','custom'):$('#ifile').click()">${IMG.icon?`<img src="${IMG.icon}" width="52" height="52" style="border-radius:12px">`:'<div style="font-size:30px">🖼</div>'}<div>Custom</div></button></div>
+<div class="row"><button class="s" onclick="$('#ifile').click()">Upload icon image</button><button class="s" onclick="dlIcons()">Download icon-192/512.png</button></div><input id="ifile" type="file" accept="image/*" hidden onchange="upImg(this.files[0],'icon',512)">
+<div class="m" style="margin:6px 0">Re-pin guide: iOS reads the icon when you tap Add to Home Screen, so remove the old shortcut and add it again. Android installs the icon from the files on your site: replace <b>icon-192.png</b> and <b>icon-512.png</b> in your GitHub repo with the downloaded ones, then remove and re-install the app.</div>
+<h4>Theme</h4><div class="gr">${Object.keys(TH).map(k=>`<button class="${p.th==k?'on':''}" onclick="setP('th','${k}')"><span style="color:${TH[k][5]}">●</span><span style="color:${TH[k][6]}">●</span><div>${TH[k][0]}</div></button>`).join('')}</div>`}
+async function init(){load();try{IMG.pet=await idb('readonly','pet');IMG.icon=await idb('readonly','icon')}catch(e){}try{navigator.storage?.persist?.()}catch(e){}applyTheme();await applyIcons();render()}
 // ---------- render ----------
 function render(){head();$('#nav').innerHTML=TABS.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';render();scrollTo(0,0)"><span>${t[1]}</span>${t[2]}</button>`).join('');
 const sc=scrollY;$('#main').innerHTML=V[tab]();if(P&&$('#tm'))$('#tm').textContent=fmt(P.end-Date.now());scrollTo(0,sc);setSync(syn)}
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-render();if(CLIENT_ID)toast('Open ⚙ and tap Connect Google Drive');
+init();
 </script></body></html>
